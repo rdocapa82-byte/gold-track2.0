@@ -1,0 +1,7 @@
+create table if not exists public.shipments(tracking_code text primary key,carrier text,status text not null,estimated_delivery timestamptz,updated_at timestamptz not null default now());
+create table if not exists public.tracking_events(id bigint generated always as identity primary key,tracking_code text not null references public.shipments(tracking_code) on delete cascade,description text not null,location text,event_time timestamptz not null,latitude double precision,longitude double precision,created_at timestamptz not null default now());
+create index if not exists tracking_events_code_time_idx on public.tracking_events(tracking_code,event_time desc);
+create table if not exists public.gps_shares(token text primary key,active boolean not null default true,created_at timestamptz not null default now());
+create table if not exists public.gps_positions(id bigint generated always as identity primary key,token text not null references public.gps_shares(token) on delete cascade,latitude double precision not null,longitude double precision not null,accuracy double precision,recorded_at timestamptz not null default now());
+create index if not exists gps_positions_token_time_idx on public.gps_positions(token,recorded_at desc);
+alter table public.shipments enable row level security;alter table public.tracking_events enable row level security;alter table public.gps_shares enable row level security;alter table public.gps_positions enable row level security;

@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><title>GOLD TRACK</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="/style.css"></head><body><header class="top"><a class="brand" href="/">GOLD<span>TRACK</span></a><span class="public">CONSULTA PÚBLICA · GRATUITA</span></header><main><section class="hero"><div class="eyebrow">RASTREAMENTO EM UM SÓ LUGAR</div><h1>Sua encomenda.<br><span>Em cada etapa.</span></h1><p>Consulte o histórico de movimentações e acompanhe localizações compartilhadas com autorização.</p><form id="searchForm" class="search"><input id="trackingCode" autocomplete="off" placeholder="Digite seu código de rastreio" minlength="5" maxlength="64" required><button type="submit">RASTREAR →</button></form><div class="hint">Sem login. Sem cobrança. Sem localização inventada.</div></section><section id="result" class="result hidden"><div class="resultHead"><div><small>ENCOMENDA</small><h2 id="codeTitle">—</h2></div><span id="status" class="status">Aguardando consulta</span></div><div class="meta"><div><small>TRANSPORTADORA</small><strong id="carrier">—</strong></div><div><small>PREVISÃO</small><strong id="eta">—</strong></div></div><div id="map"></div><div class="timelineHead"><h3>Histórico de movimentações</h3><span id="eventCount">0 eventos</span></div><div id="events" class="events"></div></section><section class="gpsbox"><div class="gpsIcon">⌖</div><div><h3>Localização GPS compartilhada</h3><p>O GPS só aparece quando a pessoa responsável abre um link e autoriza o compartilhamento no próprio aparelho.</p><button id="createShare" class="outline">CRIAR LINK DE COMPARTILHAMENTO</button><div id="shareResult" class="shareResult"></div></div></section><section class="notice"><b>Transparência:</b> o código de rastreio não revela sozinho a posição GPS exata do entregador. O histórico oficial depende de dados fornecidos pela transportadora ou por integração autorizada.</section>
+<section class="reviews" id="reviews">
+  <h2>AVALIE O GOLD TRACK</h2>
+  <p>Conte pra gente o que você achou do nosso site.</p>
+  <form id="reviewForm">
+    <div class="review-stars" aria-label="Escolha uma nota">
+      <button type="button" data-rating="1" aria-label="1 estrela">☆</button>
+      <button type="button" data-rating="2" aria-label="2 estrelas">☆</button>
+      <button type="button" data-rating="3" aria-label="3 estrelas">☆</button>
+      <button type="button" data-rating="4" aria-label="4 estrelas">☆</button>
+      <button type="button" data-rating="5" aria-label="5 estrelas">☆</button>
+    </div>
+    <textarea id="reviewComment" minlength="3" maxlength="1000"
+      placeholder="O que você achou do site?" required></textarea>
+    <button class="review-submit" type="submit">ENVIAR AVALIAÇÃO</button>
+    <p id="reviewMessage" role="status"></p>
+  </form>
+  <h3>OPINIÕES DOS USUÁRIOS</h3>
+  <div id="reviewSummary">Calculando avaliações...</div>
+  <div id="reviewList">Carregando avaliações...</div>
+</section>
+</main><footer>GOLD TRACK · Rastreamento transparente</footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js"></script></body></html>
